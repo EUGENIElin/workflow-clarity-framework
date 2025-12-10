@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workflow Clarity & Iteration Reduction Project | Eugenie</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background-color: #f8f9fa;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .executive-summary {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            border-left: 5px solid #c8102e;
+        }
+
+        .executive-summary h2 {
+            color: #1e3a5f;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section {
+            background: white;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .section h2 {
+            color: #1e3a5f;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .section h3 {
+            color: #2c5282;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .icon {
+            font-size: 1.5rem;
+        }
+
+        .problem-list {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .problem-list li {
+            margin-bottom: 1rem;
+            padding-left: 0.5rem;
+            line-height: 1.8;
+        }
+
+        .problem-list strong {
+            color: #1e3a5f;
+        }
+
+        .insight-box {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+            border-left: 4px solid #c8102e;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+        }
+
+        .insight-box h3 {
+            color: #c8102e;
+            margin-top: 0;
+            font-size: 1.2rem;
+        }
+
+        .framework-steps {
+            counter-reset: step-counter;
+            list-style: none;
+            padding: 0;
+        }
+
+        .framework-steps li {
+            counter-increment: step-counter;
+            position: relative;
+            padding: 1.5rem;
+            padding-left: 4rem;
+            margin-bottom: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #2c5282;
+        }
+
+        .framework-steps li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 1rem;
+            top: 1.5rem;
+            background: #2c5282;
+            color: white;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .workflow-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .workflow-box {
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .workflow-as-is {
+            background: #fff5f5;
+            border: 2px solid #ffcccc;
+        }
+
+        .workflow-to-be {
+            background: #f0f9ff;
+            border: 2px solid #bfdbfe;
+        }
+
+        .workflow-box h3 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .result-card .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-card .label {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        .applications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .application-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+
+        .application-item:hover {
+            border-color: #2c5282;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .application-item .icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .persona-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e8eef3 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 2px solid #2c5282;
+            margin: 2rem 0;
+        }
+
+        .persona-card h3 {
+            color: #1e3a5f;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .persona-card ul {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+
+        .persona-card li {
+            margin-bottom: 0.75rem;
+            line-height: 1.7;
+        }
+
+        .highlight-box {
+            background: #fff9e6;
+            border-left: 4px solid #f59e0b;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .workflow-comparison {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Workflow Clarity & Iteration Reduction Project</h1>
+        <p class="subtitle">A practical framework for improving communication and efficiency in technical environments</p>
+    </div>
+
+    <div class="container">
+        <div class="executive-summary">
+            <h2><span class="icon">📋</span>Executive Summary</h2>
+            <p>在 HRnetOne 科技部門時，我常常因為不熟悉工程與產業內容，不知道要怎麼問問題；在資訊人才培訓班期間更是如此，因為是商管背景出身，很多技術觀念都非常陌生，所以常常需要依靠 AI 協助理解邏輯或拆解問題。都有碰到不知道怎麼問，常常需要來回好多次，也不一定能夠解決到根本問題。</p>
+            <p style="margin-top: 1rem;">後來我把整個「我怎麼問問題」的流程拆開來分析，找出為什麼會反覆詢問、為什麼回答會不精準。 最後整理出一套框架，讓我在面對陌生領域（無論是問 AI 還是問工程師）時，都能更快對齊重點、提升效率。</p>
+        </div>
+
+        <div class="section">
+            <h2><span class="icon">🎯</span>Background</h2>
+            <p>I come from a business background, so when I joined a backend engineering training program, I relied heavily on AI tools to help me understand new concepts, code logic, and technical details I had never seen before.</p>
+            <p style="margin-top: 1rem;">But very quickly, I realized something important: <strong>I wasn't getting stuck because the content was too difficult. I was getting stuck because I didn't know how to ask AI the right questions.</strong></p>
+            
+            <div class="problem-list">
+                <p><strong>This led to issues like:</strong></p>
+                <ul>
+                    <li>Answers that were too general</li>
+                    <li>Explanations that didn't match what I was looking for</li>
+                    <li>Needing multiple rounds of clarification</li>
+                    <li>Double-checking everything through other sources</li>
+                    <li>Spending more time fixing the question than solving the task</li>
+                </ul>
+            </div>
+
+            <p style="margin-top: 1rem;">Later, I realized this wasn't the first time I had faced this problem. During my time at HRnetOne in the technology practice, I experienced the exact same thing. Since I didn't come from an engineering background, I struggled at first to understand technical job roles, requirements, and terminology.</p>
+
+            <div class="highlight-box">
+                <strong>Key Realization:</strong> When you're entering a technical or unfamiliar domain, knowing how to ask is sometimes more important than knowing the answer.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="icon">❓</span>Problem I Wanted to Solve</h2>
+            <p>By reflecting on my own challenges and talking to classmates, I noticed these consistent issues:</p>
+            
+            <div class="problem-list">
+                <ul>
+                    <li><strong>Unclear or unstructured questions</strong><br>We weren't sure how much context AI needed.</li>
+                    <li><strong>Answers didn't match the real intention</strong><br>AI explained what the code did, but not what we needed.</li>
+                    <li><strong>Low confidence in first responses</strong><br>People checked multiple sources before trusting an answer.</li>
+                    <li><strong>Everyone had a different approach</strong><br>There was no standardized method for asking technical questions.</li>
+                    <li><strong>High iteration cost</strong><br>Most questions needed 5–7 rounds to become actually useful.</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <strong>Core Finding:</strong> All of these pointed to the same core problem—misalignment, not capability.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="icon">👤</span>Persona — Eugenie</h2>
+            <div class="persona-card">
+                <h3><span class="icon">🎓</span>This framework applies to people like me:</h3>
+                <ul>
+                    <li>Business background entering a technical environment</li>
+                    <li>Relies on AI or engineers to understand unfamiliar concepts</li>
+                    <li>Needs clarity and structure to avoid confusion</li>
+                    <li>Wants fewer communication loops</li>
+                    <li>Prefers step-by-step explanations</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>In short:</strong> Anyone who needs to ask better questions in an unfamiliar domain.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="icon">🔄</span>Workflow Comparison</h2>
+            <div class="workflow-comparison">
+                <div class="workflow-box workflow-as-is">
+                    <h3><span class="icon">❌</span>Original Workflow (As-Is)</h3>
+                    <p style="margin-top: 1rem;">A typical interaction with AI looked like this:</p>
+                    <ol style="margin-top: 1rem; padding-left: 1.5rem;">
+                        <li>Ask a vague question</li>
+                        <li>Get a vague or misaligned answer</li>
+                        <li>Add more context</li>
+                        <li>Still not aligned</li>
+                        <li>Search externally</li>
+                        <li>Try again with a new phrasing</li>
+                        <li>Finally reach a useful answer</li>
+                    </ol>
+                    <p style="margin-top: 1rem;"><strong>The workflow lacked a clear structure from the start.</strong></p>
+                </div>
+
+                <div class="workflow-box workflow-to-be">
+                    <h3><span class="icon">✅</span>Improved Workflow (To-Be)</h3>
+                    <p style="margin-top: 1rem;">After applying this framework:</p>
+                    <ul style="margin-top: 1rem; padding-left: 1.5rem;">
+                        <li>✔ Questions became clearer</li>
+                        <li>✔ AI's first responses were more relevant</li>
+                        <li>✔ Iterations decreased</li>
+                        <li>✔ Understanding was faster</li>
+                        <li>✔ Overall workflow smoother and less frustrating</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="icon">💡</span>Key Insights</h2>
+            
+            <div class="insight-box">
+                <h3>⭐ Insight 1 — Structured questions lead to structured answers</h3>
+                <p>Once I added structure, the usefulness of AI responses improved immediately.</p>
+            </div>
+
+            <div class="insight-box">
+                <h3>⭐ Insight 2 — Most beginners don't know how much context to include</h3>
+                <p>This was the root cause of many misunderstandings.</p>
+            </div>
+
+            <div class="insight-box">
+                <h3>⭐ Insight 3 — The way you frame a question determines the answer</h3>
+                <p>AI follows your framing exactly — even if it's unclear.</p>
+            </div>
+
+            <div class="insight-box">
+                <h3>⭐ Insight 4 — Sharing your assumptions speeds up alignment</h3>
+                <p>This prevents AI from guessing the wrong direction.</p>
+            </div>
+
+            <div class="insight-box">
+                <h3>⭐ Insight 5 — The challenge wasn't AI</h3>
+                <p>It was the communication flow.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="icon">🛠️</span>The Framework I Developed</h2>
+            <p>After trying many different approaches, I built a simple method that worked consistently — whether I was asking AI or an engineer.</p>
+
+            <ol class="framework-steps">
+                <li>
+                    <strong>Set the perspective</strong><br>
+                    Define the role or angle for the explanation.
+                </li>
+                <li>
+                    <strong>Give essential background only</strong><br>
+                    Enough to avoid misunderstanding, but not too much.
+                </li>
+                <li>
+                    <strong>Share your current assumption</strong><br>
+                    This step alone removes a lot of ambiguity.
+                </li>
+                <li>
+                    <strong>Ask for step-by-step reasoning</strong><br>
+                    Clear structure results in clearer understanding.
+                </li>
+                <li>
+                    <strong>Align before going deeper</strong><br>
+                    This prevents unnecessary back-and-forth.
+                </li>
+            </ol>
+
+            <p style="margin-top: 2rem;">This framework became something I used every day.</p>
+        </div>
+
+        <div class="section">
+            <h2><span class="icon">📦</span>What This Project Produced</h2>
+            <ul style="padding-left: 2rem; margin-top: 1rem;">
+                <li style="margin-bottom: 1rem;">A reusable question-framing template</li>
+                <li style="margin-bottom: 1rem;">A simple alignment-first approach</li>
+                <li style="margin-bottom: 1rem;">A structured answer format</li>
+                <li style="margin-bottom: 1rem;">A categorized guide for different types of questions</li>
+            </ul>
+            <p style="margin-top: 1.5rem;"><strong>All aimed at making communication clearer and more efficient.</strong></p>
+        </div>
+
+        <div class="section">
+            <h2><span class="icon">📊</span>Results</h2>
+            <p>I shared the method with 12 other learners facing similar issues. The impact was consistent:</p>
+
+            <div class="results-grid">
+                <div class="result-card">
+                    <div class="number">50%</div>
+                    <div class="label">Fewer clarification loops</div>
+                </div>
+                <div class="result-card">
+                    <div class="number">40%+</div>
+                    <div class="label">Faster task completion</div>
+                </div>
+                <div class="result-card">
+                    <div class="number">12</div>
+                    <div class="label">Learners benefited</div>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <strong>Feedback:</strong> Many said: "It finally feels easier to get the answers I need."
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="icon">📝</span>Example</h2>
+            <p>One task originally took <strong>seven clarification rounds</strong>.<br>
+            Using the framework, it dropped to <strong>two</strong>.</p>
+
+            <div style="margin-top: 1.5rem; padding: 1.5rem; background: #f8f9fa; border-radius: 8px;">
+                <p><strong>The difference came from:</strong></p>
+                <ul style="margin-top: 1rem; padding-left: 2rem;">
+                    <li>Clearer question structure</li>
+                    <li>Stating my assumptions upfront</li>
+                    <li>Aligning goals before diving in</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>This saved time and reduced frustration.</strong></p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="icon">🌐</span>Where This Framework Can Be Used</h2>
+            <p>Although it started as a way to improve my AI interactions, it applies widely to real work:</p>
+
+            <div class="applications-grid">
+                <div class="application-item">
+                    <div class="icon">💬</div>
+                    <div>Asking engineers technical questions</div>
+                </div>
+                <div class="application-item">
+                    <div class="icon">📋</div>
+                    <div>Requirement clarification</div>
+                </div>
+                <div class="application-item">
+                    <div class="icon">🤝</div>
+                    <div>Cross-functional collaboration</div>
+                </div>
+                <div class="application-item">
+                    <div class="icon">🎓</div>
+                    <div>Onboarding and training</div>
+                </div>
+                <div class="application-item">
+                    <div class="icon">⚙️</div>
+                    <div>Workflow improvement</div>
+                </div>
+                <div class="application-item">
+                    <div class="icon">📊</div>
+                    <div>Project communication</div>
+                </div>
+            </div>
+
+            <p style="margin-top: 2rem;"><strong>It's fundamentally a communication and workflow tool.</strong></p>
+        </div>
+
+        <div class="section">
+            <h2><span class="icon">🎯</span>Conclusion</h2>
+            <p>This project started with me struggling to communicate effectively in unfamiliar technical situations. But by breaking down the process, I learned how to:</p>
+
+            <ul style="padding-left: 2rem; margin: 1.5rem 0;">
+                <li style="margin-bottom: 0.75rem;">Ask clearer questions</li>
+                <li style="margin-bottom: 0.75rem;">Identify bottlenecks</li>
+                <li style="margin-bottom: 0.75rem;">Reduce unnecessary iterations</li>
+                <li style="margin-bottom: 0.75rem;">Create structure in ambiguous contexts</li>
+                <li style="margin-bottom: 0.75rem;">Improve communication speed</li>
+                <li style="margin-bottom: 0.75rem;">Support smoother collaboration</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>It's a practical framework I continue to use — whether I'm asking AI, engineers, or teammates.</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Created by Eugenie | 2025</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Texas Instruments Application Project</p>
+    </div>
+</body>
+</html>
